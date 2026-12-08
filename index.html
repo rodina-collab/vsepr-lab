@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VSEPR Lab – Molecular Shapes in 3D</title>
+<meta name="description" content="Learn VSEPR theory with rotatable 3D molecules, step-by-step rules, and an interactive periodic table.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐱</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120822;--bg2:#1c0f36;--p:#ff5fcf;--v:#9d6bff;--l:#f0defe;--card:#ffffff0f;--bd:#ff5fcf44}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Quicksand,system-ui,sans-serif;color:var(--l);background:radial-gradient(ellipse at 15% 0,#3b1366 0,transparent 55%),radial-gradient(ellipse at 90% 40%,#4a0f48 0,transparent 50%),var(--bg);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Orbitron,Quicksand,sans-serif}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;justify-content:center;padding:10px 14px;background:#120822cc;backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+nav a{color:var(--l);text-decoration:none;font-weight:700;padding:4px 10px;border-radius:99px;transition:.2s}
+nav a:hover,nav a:focus-visible{background:var(--p);color:#2a0a3a;outline:none}
+.logo{background:linear-gradient(90deg,var(--p),var(--v));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.1rem}
+section{max-width:1100px;margin:auto;padding:70px 18px 10px;position:relative}
+h2{font-size:clamp(1.5rem,4vw,2.2rem);margin-bottom:8px;color:#fff}
+h2::after{content:" 🐾";font-size:.6em}
+.sub{opacity:.8;margin-bottom:26px;max-width:62ch}
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center;padding-top:40px}
+.hero h1{font-size:clamp(3rem,13vw,8rem);font-weight:800;line-height:1;background:linear-gradient(100deg,#ff5fcf,#9d6bff,#ffb3ec,#ff5fcf);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite;filter:drop-shadow(0 0 22px #ff5fcf66)}
+@keyframes sh{to{background-position:300% 0}}
+.hero p{font-size:1.15rem;max-width:56ch;margin:14px auto 22px}
+.btn{display:inline-block;margin:5px;padding:11px 24px;border-radius:99px;font-weight:700;text-decoration:none;color:#2a0a3a;background:linear-gradient(90deg,var(--p),#c79bff);box-shadow:0 0 24px #ff5fcf66;transition:.2s}
+.btn.o{background:none;color:var(--l);border:1.5px solid var(--p);box-shadow:none}
+.btn:hover{transform:translateY(-3px) scale(1.04)}
+.atom{width:190px;height:190px;margin:0 auto 10px;position:relative;perspective:600px}
+.nuc{position:absolute;inset:78px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--p) 45%,#7a2bd6);box-shadow:0 0 30px var(--p)}
+.ring{position:absolute;inset:0;border:1.5px solid #ff9be4aa;border-radius:50%}
+.ring::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 0 12px var(--v),0 0 4px #fff}
+.ring:nth-child(1){animation:o1 6s linear infinite}.ring:nth-child(2){animation:o2 8s linear infinite}.ring:nth-child(3){animation:o3 10s linear infinite}
+@keyframes o1{from{transform:rotateX(70deg) rotateZ(0)}to{transform:rotateX(70deg) rotateZ(360deg)}}
+@keyframes o2{from{transform:rotateY(70deg) rotateZ(0)}to{transform:rotateY(70deg) rotateZ(360deg)}}
+@keyframes o3{from{transform:rotate(55deg) rotateX(70deg) rotateZ(0)}to{transform:rotate(55deg) rotateX(70deg) rotateZ(360deg)}}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:20px;backdrop-filter:blur(6px);transition:.25s}
+.card:hover{border-color:var(--p);box-shadow:0 0 28px #ff5fcf33;transform:translateY(-4px)}
+.card h3{font-size:1rem;margin-bottom:6px;color:var(--p)}
+.step{counter-increment:s;position:relative;padding-left:70px}
+.step::before{content:counter(s);position:absolute;left:16px;top:16px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 1.1rem Orbitron;color:#2a0a3a;background:linear-gradient(135deg,var(--p),var(--v));box-shadow:0 0 16px var(--p)}
+.steps{counter-reset:s}
+.lab{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+@media(max-width:820px){.lab{grid-template-columns:1fr}}
+#viewer{height:min(62vh,440px);border-radius:26px;border:1px solid var(--bd);background:radial-gradient(circle at 50% 40%,#3a1466,#160a2c 75%);position:relative;overflow:hidden;cursor:grab;touch-action:none}
+#viewer:active{cursor:grabbing}
+#viewer canvas{display:block}
+.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:.8rem;opacity:.65;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip,.tg{font:700 .95rem Quicksand;color:var(--l);background:#ffffff12;border:1px solid var(--bd);border-radius:99px;padding:6px 14px;cursor:pointer;transition:.2s}
+.chip:hover,.tg:hover{border-color:var(--p)}
+.chip.on,.tg.on{background:linear-gradient(90deg,var(--p),var(--v));color:#240a35;border-color:transparent}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.info dt{opacity:.7}.info dd{font-weight:700;color:#fff}
+.big{font:800 2.2rem Orbitron;color:var(--p);margin-bottom:6px}
+.lp{display:inline-block;width:14px;height:14px;border-radius:50%;background:#ff5fcf99;vertical-align:middle}
+.tw{overflow-x:auto;border-radius:18px;border:1px solid var(--bd)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #ff5fcf22}
+th{background:#ff5fcf22;font-family:Orbitron;font-size:.8rem}
+tr:hover td{background:#ffffff0c}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(44px,1fr));grid-template-rows:repeat(7,auto) 14px repeat(2,auto);gap:4px;min-width:900px}
+.el{--c:#fff;border:1px solid var(--c);color:var(--c);background:#ffffff0a;border-radius:9px;text-align:center;padding:2px 0 4px;cursor:pointer;transition:.18s;line-height:1.15}
+.el small{display:block;font-size:.58rem;opacity:.75;text-align:left;padding-left:4px}
+.el b{font:800 1rem Orbitron}
+.el:hover,.el.sel{background:var(--c);color:#1a0830;transform:scale(1.25);z-index:3;box-shadow:0 0 18px var(--c)}
+.dim{opacity:.18}
+.alk{--c:#ff5f9e}.alke{--c:#ff9f6e}.tr{--c:#b58cff}.post{--c:#7aa2ff}.meta{--c:#5ee0d0}.non{--c:#ffe27a}.halo{--c:#ff7be5}.noble{--c:#6ee7ff}.lan{--c:#ffb3e6}.act{--c:#d98cff}
+.leg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.leg .chip{border-color:var(--c);color:var(--c)}
+.leg .chip.on{background:var(--c);color:#1a0830}
+#ep{margin-top:16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+#ep .sym{font:800 3rem Orbitron;width:110px;height:110px;border-radius:24px;display:grid;place-items:center;border:2px solid var(--c);color:var(--c);box-shadow:0 0 26px var(--c)}
+.fl{position:fixed;font-size:1.8rem;opacity:.5;pointer-events:none;z-index:1;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-16px) rotate(8deg)}}
+.walk{position:fixed;bottom:0;left:0;font-size:2.2rem;z-index:15;pointer-events:none;animation:walk 28s linear infinite}
+@keyframes walk{from{transform:translateX(-80px)}to{transform:translateX(105vw)}}
+.walk span{display:inline-block;transform:scaleX(-1)}
+.sp{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff;pointer-events:none;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.1}50%{opacity:.9;box-shadow:0 0 8px #ff9be4}}
+.rv{opacity:0;transform:translateY(26px);transition:.7s}.rv.in{opacity:1;transform:none}
+footer{text-align:center;padding:60px 18px 90px;opacity:.8}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav>
+  <span class="logo">🐱 VSEPR Lab</span>
+  <a href="#steps">Steps</a><a href="#laws">Laws</a><a href="#lab">3D Lab</a><a href="#cheat">Cheat-sheet</a><a href="#table">Periodic Table</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="atom"><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="nuc"></i></div>
+    <h1>VSEPR</h1>
+    <p>Valence Shell Electron Pair Repulsion theory — learn why molecules have their shapes, then spin them around in 3D. 💜</p>
+    <a class="btn" href="#lab">Open 3D Lab</a><a class="btn o" href="#steps">Learn the steps</a>
+  </div>
+</section>
+
+<section id="steps">
+  <h2>How to predict a shape</h2>
+  <p class="sub">Follow these six steps for any molecule or ion.</p>
+  <div class="grid steps">
+    <div class="card step rv"><h3>Pick the central atom</h3>Usually the least electronegative atom (never H). In CH₄ it's C, in H₂O it's O.</div>
+    <div class="card step rv"><h3>Count valence electrons</h3>Add up the valence electrons of all atoms. Add 1 per negative charge, subtract 1 per positive charge.</div>
+    <div class="card step rv"><h3>Draw the Lewis structure</h3>Join atoms with single bonds, fill the octets of the outer atoms, and put any electrons left over on the central atom as lone pairs.</div>
+    <div class="card step rv"><h3>Count electron domains</h3>Every bond (single, double or triple) counts as <b>one</b> domain. Every lone pair counts as <b>one</b> domain.</div>
+    <div class="card step rv"><h3>Find the electron geometry</h3>2 domains = linear, 3 = trigonal planar, 4 = tetrahedral, 5 = trigonal bipyramidal, 6 = octahedral.</div>
+    <div class="card step rv"><h3>Name the molecular shape</h3>Ignore the lone pairs when naming the shape — only the atoms count. Lone pairs push the bonds closer together, so the angles get smaller.</div>
+  </div>
+</section>
+
+<section id="laws">
+  <h2>The laws behind it</h2>
+  <p class="sub">Four ideas explain every shape in this site.</p>
+  <div class="grid">
+    <div class="card rv"><h3>Pairs repel</h3>Electron domains are negative, so they spread out as far apart as possible around the central atom.</div>
+    <div class="card rv"><h3>Lone pairs are bigger</h3>A lone pair is held by one nucleus only, so it spreads out more. Repulsion: LP–LP &gt; LP–BP &gt; BP–BP.</div>
+    <div class="card rv"><h3>Angles shrink</h3>CH₄ 109.5° → NH₃ ~107° → H₂O ~104.5°. Each lone pair squeezes the bond angle a little more.</div>
+    <div class="card rv"><h3>Where lone pairs sit</h3>In a trigonal bipyramid they take the <b>equatorial</b> spots (more room). In an octahedron the second pair goes <b>opposite</b> the first.</div>
+  </div>
+</section>
+
+<section id="lab">
+  <h2>3D Molecule Lab</h2>
+  <p class="sub">Pick a molecule, then drag to rotate and scroll (or pinch) to zoom. Pink clouds are lone pairs.</p>
+  <div class="lab">
+    <div>
+      <div id="viewer"><div class="hint">drag to rotate · scroll to zoom</div></div>
+      <div class="chips" id="mols"></div>
+      <div class="chips"><button class="tg on" id="tAuto">Auto-spin</button><button class="tg on" id="tLp">Lone pairs</button><button class="tg" id="tReset">Reset view</button></div>
+    </div>
+    <div class="card info">
+      <div class="big" id="iF">CH₄</div>
+      <dl id="iD"></dl>
+      <p id="iN" style="margin-top:14px;opacity:.85"></p>
+    </div>
+  </div>
+</section>
+
+<section id="cheat">
+  <h2>Shape cheat-sheet</h2>
+  <p class="sub">A = central atom, X = bonded atom, E = lone pair.</p>
+  <div class="tw rv"><table id="ct"><thead><tr><th>Type</th><th>Domains</th><th>Electron geometry</th><th>Molecular shape</th><th>Angle</th><th>Example</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="table">
+  <h2>Periodic table</h2>
+  <p class="sub">Tap an element to see its details. The valence electrons help in step 2.</p>
+  <div class="leg" id="leg"></div>
+  <div class="tw" style="padding:10px"><div class="pt" id="pt"></div></div>
+  <div class="card" id="ep"><div class="sym" id="eS">—</div><div><h3 id="eN" style="font-size:1.3rem">Choose an element</h3><div id="eD">Tap any tile in the table.</div></div></div>
+</section>
+
+<footer>Made with 💜 and lots of 🐱 for STEM chemistry.<br>Tip: drag the molecules — it really helps to see the angles!</footer>
+<div class="walk"><span>🐈</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------- decorations ---------- */
+const $=s=>document.querySelector(s);
+[['🐱','4%','12%'],['😺','90%','18%'],['🐈','7%','62%'],['😻','92%','70%'],['🐾','48%','6%'],['😸','80%','88%']].forEach(([e,x,y],i)=>{
+  const d=document.createElement('div');d.className='fl';d.textContent=e;d.style.cssText=`left:${x};top:${y};animation-delay:${i*.7}s`;document.body.appendChild(d)});
+for(let i=0;i<50;i++){const s=document.createElement('i');s.className='sp';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s`;document.body.appendChild(s)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const sub=f=>f.replace(/\d/g,m=>'₀₁₂₃₄₅₆₇₈₉'[m]);
+
+/* ---------- VSEPR data ---------- */
+const GN={lin:'Linear',tp:'Trigonal planar',tet:'Tetrahedral',tbp:'Trigonal bipyramidal',oct:'Octahedral'};
+const DM={lin:2,tp:3,tet:4,tbp:5,oct:6};
+// [formula, central, outer, geometry, lone pairs, shape, angle, type, note]
+const M=[
+['BeCl2','Be','Cl','lin',0,'Linear','180°','AX2','Only 2 domains, so they sit on opposite sides.'],
+['BF3','B','F','tp',0,'Trigonal planar','120°','AX3','Three bonds spread flat in one plane.'],
+['SO2','S','O','tp',1,'Bent','<120°','AX2E','One lone pair pushes the two bonds closer than 120°. (Double bonds drawn as single sticks.)'],
+['CH4','C','H','tet',0,'Tetrahedral','109.5°','AX4','Four bonds point to the corners of a tetrahedron.'],
+['NH3','N','H','tet',1,'Trigonal pyramidal','~107°','AX3E','The lone pair is on top, pushing the three H atoms down.'],
+['H2O','O','H','tet',2,'Bent','~104.5°','AX2E2','Two lone pairs squeeze the bond angle the most.'],
+['PCl5','P','Cl','tbp',0,'Trigonal bipyramidal','90° & 120°','AX5','Two axial bonds (90°) and three equatorial bonds (120°).'],
+['SF4','S','F','tbp',1,'Seesaw','<90° & <120°','AX4E','The lone pair takes an equatorial spot.'],
+['ClF3','Cl','F','tbp',2,'T-shaped','<90°','AX3E2','Two lone pairs go equatorial, leaving a T.'],
+['XeF2','Xe','F','tbp',3,'Linear','180°','AX2E3','Three equatorial lone pairs cancel out — the atoms stay in a line.'],
+['SF6','S','F','oct',0,'Octahedral','90°','AX6','Six bonds along the x, y and z axes.'],
+['BrF5','Br','F','oct',1,'Square pyramidal','<90°','AX5E','One lone pair on the bottom of an octahedron.'],
+['XeF4','Xe','F','oct',2,'Square planar','90°','AX4E2','The two lone pairs sit opposite each other.']];
+const CL={H:0xffffff,Be:0x9be37d,B:0xffa6a6,C:0x9a9a9a,N:0x6d8dff,O:0xff4d6d,F:0x7dffb0,P:0xffa94d,S:0xffe55c,Cl:0x5eea7a,Br:0xc2703a,Xe:0x5fe0ff};
+const T=Math.PI*2/3,q=1/Math.sqrt(3);
+const DIR={
+ lin:[[1,0,0],[-1,0,0]],
+ tp:[0,1,2].map(i=>[Math.cos(i*T),Math.sin(i*T),0]),
+ tet:[[q,q,q],[q,-q,-q],[-q,q,-q],[-q,-q,q]],
+ tbp:[...[0,1,2].map(i=>[Math.cos(i*T),0,Math.sin(i*T)]),[0,1,0],[0,-1,0]],
+ oct:[[0,1,0],[0,-1,0],[1,0,0],[-1,0,0],[0,0,1],[0,0,-1]]};
+
+/* cheat-sheet table + molecule chips */
+M.forEach((m,i)=>{
+  $('#ct tbody').insertAdjacentHTML('beforeend',`<tr><td><b>${m[7]}</b></td><td>${DM[m[3]]}</td><td>${GN[m[3]]}</td><td>${m[5]}</td><td>${m[6]}</td><td>${sub(m[0])}</td></tr>`);
+  const b=document.createElement('button');b.className='chip';b.textContent=sub(m[0]);b.onclick=()=>show(i);$('#mols').appendChild(b)});
+
+/* ---------- three.js viewer ---------- */
+const box=$('#viewer'),R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));box.prepend(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);C.position.z=7.5;
+S.add(new THREE.AmbientLight(0xffffff,.55));
+const l1=new THREE.PointLight(0xff5fcf,1.3);l1.position.set(5,5,6);
+const l2=new THREE.PointLight(0x9d6bff,1.1);l2.position.set(-6,-3,4);S.add(l1,l2);
+const G=new THREE.Group();S.add(G);
+let auto=true,showLp=true,cur=3,lps=[];
+function size(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()}
+new ResizeObserver(size).observe(box);size();
+const Y=new THREE.Vector3(0,1,0);
+function ball(r,c){return new THREE.Mesh(new THREE.SphereGeometry(r,32,24),new THREE.MeshStandardMaterial({color:c,roughness:.3,metalness:.15,emissive:c,emissiveIntensity:.12}))}
+function show(i){
+  cur=i;lps=[];
+  while(G.children.length)G.remove(G.children[0]);
+  const [f,c,x,g,lp,shape,ang,type,note]=M[i];
+  G.add(ball(.55,CL[c]));
+  DIR[g].forEach((d,k)=>{
+    const v=new THREE.Vector3(...d);
+    if(k<lp){
+      const m=new THREE.Mesh(new THREE.SphereGeometry(1,24,20),new THREE.MeshStandardMaterial({color:0xff5fcf,transparent:true,opacity:.42,emissive:0xff5fcf,emissiveIntensity:.35}));
+      m.scale.set(.42,.62,.42);m.position.copy(v).multiplyScalar(.95);m.quaternion.setFromUnitVectors(Y,v);m.visible=showLp;lps.push(m);G.add(m);
+    }else{
+      const b=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,1.6,12),new THREE.MeshStandardMaterial({color:0xe9d5ff,roughness:.4}));
+      b.position.copy(v).multiplyScalar(.8);b.quaternion.setFromUnitVectors(Y,v);G.add(b);
+      const a=ball(x==='H'?.3:.4,CL[x]);a.position.copy(v).multiplyScalar(1.6);G.add(a);
+    }});
+  document.querySelectorAll('#mols .chip').forEach((b,k)=>b.classList.toggle('on',k===i));
+  $('#iF').textContent=sub(f);
+  $('#iD').innerHTML=`<dt>Type</dt><dd>${type}</dd><dt>Domains</dt><dd>${DM[g]}</dd><dt>Bonds / lone pairs</dt><dd>${DM[g]-lp} / ${lp}</dd><dt>Electron geometry</dt><dd>${GN[g]}</dd><dt>Molecular shape</dt><dd>${shape}</dd><dt>Bond angle</dt><dd>${ang}</dd>`;
+  $('#iN').innerHTML=note+(lp?' <span class="lp"></span> = lone pair':'');
+}
+const reset=()=>{G.rotation.set(.35,.5,0);C.position.z=7.5};
+reset();show(3);
+let drag=false,px=0,py=0;
+box.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;box.setPointerCapture(e.pointerId)});
+box.addEventListener('pointerup',()=>drag=false);
+box.addEventListener('pointermove',e=>{if(!drag)return;G.rotation.y+=(e.clientX-px)*.01;G.rotation.x+=(e.clientY-py)*.01;px=e.clientX;py=e.clientY});
+box.addEventListener('wheel',e=>{e.preventDefault();C.position.z=Math.min(13,Math.max(4,C.position.z+e.deltaY*.005))},{passive:false});
+$('#tAuto').onclick=e=>{auto=!auto;e.target.classList.toggle('on',auto)};
+$('#tLp').onclick=e=>{showLp=!showLp;e.target.classList.toggle('on',showLp);lps.forEach(m=>m.visible=showLp)};
+$('#tReset').onclick=reset;
+(function loop(t){requestAnimationFrame(loop);if(auto&&!drag)G.rotation.y+=.006;lps.forEach((m,i)=>m.material.opacity=.38+.1*Math.sin(t/400+i));R.render(S,C)})(0);
+
+/* ---------- periodic table ---------- */
+const SY="H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(" ");
+const NM="Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium Yttrium Zirconium Niobium Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin Antimony Tellurium Iodine Xenon Caesium Barium Lanthanum Cerium Praseodymium Neodymium Promethium Samarium Europium Gadolinium Terbium Dysprosium Holmium Erbium Thulium Ytterbium Lutetium Hafnium Tantalum Tungsten Rhenium Osmium Iridium Platinum Gold Mercury Thallium Lead Bismuth Polonium Astatine Radon Francium Radium Actinium Thorium Protactinium Uranium Neptunium Plutonium Americium Curium Berkelium Californium Einsteinium Fermium Mendelevium Nobelium Lawrencium Rutherfordium Dubnium Seaborgium Bohrium Hassium Meitnerium Darmstadtium Roentgenium Copernicium Nihonium Flerovium Moscovium Livermorium Tennessine Oganesson".split(" ");
+function pos(z){
+  if(z<=2)return[1,z==1?1:18];if(z<=4)return[2,z-2];if(z<=10)return[2,z+8];
+  if(z<=12)return[3,z-10];if(z<=18)return[3,z];if(z<=36)return[4,z-18];if(z<=54)return[5,z-36];
+  if(z<=56)return[6,z-54];if(z<=71)return[9,z-54];if(z<=86)return[6,z-68];
+  if(z<=88)return[7,z-86];if(z<=103)return[10,z-86];return[7,z-100]}
+const inn=(z,a)=>a.includes(z),rg=(z,a,b)=>z>=a&&z<=b;
+function cat(z){
+  if(inn(z,[2,10,18,36,54,86,118]))return'noble';if(inn(z,[9,17,35,53,85,117]))return'halo';
+  if(inn(z,[3,11,19,37,55,87]))return'alk';if(inn(z,[4,12,20,38,56,88]))return'alke';
+  if(rg(z,57,71))return'lan';if(rg(z,89,103))return'act';
+  if(inn(z,[5,14,32,33,51,52]))return'meta';if(inn(z,[1,6,7,8,15,16,34]))return'non';
+  if(rg(z,21,30)||rg(z,39,48)||rg(z,72,80)||rg(z,104,112))return'tr';return'post'}
+const LB={alk:'Alkali metals',alke:'Alkaline earth',tr:'Transition metals',post:'Post-transition',meta:'Metalloids',non:'Nonmetals',halo:'Halogens',noble:'Noble gases',lan:'Lanthanides',act:'Actinides'};
+const pt=$('#pt');
+SY.forEach((s,i)=>{
+  const z=i+1,[r,c]=pos(z),k=cat(z),d=document.createElement('div');
+  d.className='el '+k;d.dataset.k=k;d.style.gridRow=r;d.style.gridColumn=c;
+  d.innerHTML=`<small>${z}</small><b>${s}</b>`;d.tabIndex=0;
+  const go=()=>{document.querySelectorAll('.el.sel').forEach(e=>e.classList.remove('sel'));d.classList.add('sel');
+    const f=k==='lan'||k==='act',val=(c<=2||c>=13)&&!f?(z==2?2:c<=2?c:c-10):null;
+    $('#ep').className='card '+k;
+    $('#eS').textContent=s;$('#eN').textContent=`${NM[i]} (#${z})`;
+    $('#eD').innerHTML=`${LB[k]}<br>Period ${f?(z<=71?6:7):r} · ${f?'f-block':'Group '+c}${val!==null?`<br>Valence electrons: <b>${val}</b>`:''}`};
+  d.onclick=go;d.onkeydown=e=>{if(e.key==='Enter')go()};pt.appendChild(d)});
+[[6,3,'57–71'],[7,3,'89–103']].forEach(([r,c,t])=>{const d=document.createElement('div');d.className='el lan';d.style.cssText=`grid-row:${r};grid-column:${c};opacity:.5;font-size:.6rem;display:grid;place-items:center`;d.textContent=t;d.style.cursor='default';pt.appendChild(d)});
+Object.entries(LB).forEach(([k,t])=>{const b=document.createElement('button');b.className='chip '+k;b.textContent=t;
+  b.onclick=()=>{const on=b.classList.toggle('on');document.querySelectorAll('.leg .chip').forEach(o=>{if(o!==b)o.classList.remove('on')});
+    document.querySelectorAll('.el[data-k]').forEach(e=>e.classList.toggle('dim',on&&e.dataset.k!==k))};$('#leg').appendChild(b)});
+</script>
+</body>
+</html>
